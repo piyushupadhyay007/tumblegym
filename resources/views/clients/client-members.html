@@ -1,0 +1,188 @@
+@extends('layouts.app')
+
+@section('title', 'Members - TumbleGym CRM')
+
+@section('content')
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+        <span class="brand-text">TumbleGym CRM</span>
+    </div>
+
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a href="{{ route('dashboard') }}" class="nav-link">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('clients.index') }}" class="nav-link active">
+                <i class="fas fa-users"></i>
+                Members
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-tie"></i>
+                Staff
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-check"></i>
+                Attendance
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('invoices.index') }}" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                Invoice
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                Leads
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                Financials
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-analytics"></i>
+                Analytics
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-store"></i>
+                Franchise
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-file-alt"></i>
+                Reports
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-alt"></i>
+                Schedules
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </li>
+    </ul>
+
+    <div style="position: absolute; bottom: 20px; left: 20px; right: 20px;">
+        <div class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-question-circle"></i>
+                Support
+            </a>
+        </div>
+        <div class="nav-item">
+            <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                @csrf
+                <button type="submit" class="nav-link" style="background: none; border: none; width: 100%; text-align: left;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="top-navbar">
+        <div class="welcome-text">
+            <h2>Hello, {{ auth()->user()->name }}</h2>
+            <p>Welcome Back!</p>
+        </div>
+        <div class="navbar-actions">
+            <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=random"
+                     alt="User" class="user-avatar">
+            </div>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-header">
+            <h1 class="page-title">Members</h1>
+            <a href="{{ route('clients.create') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Member
+            </a>
+        </div>
+
+        <div class="data-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>NAME</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>MEMBERSHIP</th>
+                        <th>STATUS</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($clients as $client)
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="{{ $client->avatar_url }}" alt="{{ $client->name }}">
+                                <div class="user-details">
+                                    <h6>{{ $client->name }}</h6>
+                                    <p>Member since {{ $client->created_at->format('M Y') }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ $client->email }}</td>
+                        <td>{{ $client->phone ?? 'N/A' }}</td>
+                        <td>{{ ucfirst($client->membership_type) }}</td>
+                        <td>
+                            <span class="status-badge status-paid">Active</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{{ route('clients.show', $client) }}" class="action-btn btn-view">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <button class="action-btn btn-edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <p class="text-muted">No members found</p>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        {{ $clients->links() }}
+    </div>
+</div>
+@endsection

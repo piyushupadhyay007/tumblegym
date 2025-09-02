@@ -1,0 +1,162 @@
+@extends('layouts.app')
+
+@section('title', 'Dashboard - TumbleGym CRM')
+
+@section('content')
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-dumbbell"></i>
+        </div>
+        <span class="brand-text">TumbleGym</span>
+    </div>
+
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a href="{{ route('dashboard') }}" class="nav-link active">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('clients.index') }}" class="nav-link">
+                <i class="fas fa-users"></i>
+                Members
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-tie"></i>
+                Staff
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-check"></i>
+                Attendance
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('invoices.index') }}" class="nav-link">
+                <i class="fas fa-file-invoice"></i>
+                Invoice
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                Leads
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                Financials
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-analytics"></i>
+                Analytics
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-store"></i>
+                Franchise
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-file-alt"></i>
+                Reports
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-alt"></i>
+                Schedules
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </li>
+    </ul>
+
+    <div style="position: absolute; bottom: 20px; left: 20px; right: 20px;">
+        <div class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="fas fa-question-circle"></i>
+                Support
+            </a>
+        </div>
+        <div class="nav-item">
+            <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                @csrf
+                <button type="submit" class="nav-link" style="background: none; border: none; width: 100%; text-align: left;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="top-navbar">
+        <div class="welcome-text">
+            <h2>Hello, {{ auth()->user()->name }}</h2>
+            <p>Welcome Back!</p>
+        </div>
+        <div class="navbar-actions">
+            <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=random"
+                     alt="User" class="user-avatar">
+            </div>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5>Total Members</h5>
+                        <h2>{{ $totalClients }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h5>Paid Invoices</h5>
+                        <h2>{{ $paidInvoices }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <h5>Unpaid Invoices</h5>
+                        <h2>{{ $unpaidInvoices }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h5>Total Revenue</h5>
+                        <h2>₹{{ number_format($totalRevenue, 2) }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
