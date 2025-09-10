@@ -587,9 +587,13 @@
 <body>
 
     @php
-        $role = auth()->user()->role;
-        $allowedMenus = config("sidebar.$role", []);
-    @endphp
+    use App\Models\RoleAccess;
+
+    $role = auth()->user()->role;
+    $roleAccess = RoleAccess::where('role', $role)->first();
+    $allowedMenus = $roleAccess ? $roleAccess->menus : [];
+    // dd($roleAccess , $allowedMenus,in_array('dashboard', $allowedMenus));
+@endphp
 
     <!-- Sidebar -->
     <div class="sidebar overflow-auto" id="sidebar">
@@ -601,7 +605,7 @@
             <nav class="sidebar-nav">
                 <ul>
                     @if (in_array('dashboard', $allowedMenus))
-                        <li><a href="{{ route('dashboard') }}"
+                        <li><a href="{{ route('dashboard.index') }}"
                                 class="{{ request()->is('dashboard*') ? 'active' : '' }}">
                                 <i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
                         </li>
@@ -620,7 +624,7 @@
                         </li>
                     @endif
 
-                    @if (in_array('invoice', $allowedMenus))
+                    @if (in_array('invoices', $allowedMenus))
                         <li><a href="{{ route('invoices.index') }}"
                                 class="{{ request()->is('invoices*') ? 'active' : '' }}">
                                 <i class="fas fa-file-invoice"></i><span>Invoice</span></a>
@@ -649,7 +653,7 @@
                         </li>
                     @endif
 
-                    @if (in_array('birthdays', $allowedMenus))
+                    @if (in_array('birthday', $allowedMenus))
                         <li><a href="{{ route('birthday.index') }}"
                                 class="{{ request()->is('birthday*') ? 'active' : '' }}">
                                 <i class="fas fa-cake"></i><span>Birthdays</span></a>
@@ -661,28 +665,28 @@
                     <div class="nav-category">Reports</div>
                     <ul>
                         @if (in_array('collection_report', $allowedMenus))
-                            <li><a href="{{ route('collection_report') }}"
+                            <li><a href="{{ route('collection_report.index') }}"
                                     class="{{ request()->is('collection_report*') ? 'active' : '' }}">
                                     <i class="fas fa-cog"></i><span>Collection Report</span></a>
                             </li>
                         @endif
 
                         @if (in_array('balance_report', $allowedMenus))
-                            <li><a href="{{ route('balance_report') }}"
+                            <li><a href="{{ route('balance_report.index') }}"
                                     class="{{ request()->is('balance_report*') ? 'active' : '' }}">
                                     <i class="fas fa-cog"></i><span>Balance Report</span></a>
                             </li>
                         @endif
 
                         @if (in_array('balance_sheet_report', $allowedMenus))
-                            <li><a href="{{ route('balance_sheet_report') }}"
+                            <li><a href="{{ route('balance_sheet_report.index') }}"
                                     class="{{ request()->is('balance_sheet_report*') ? 'active' : '' }}">
                                     <i class="fas fa-cog"></i><span>Balance Sheet Report</span></a>
                             </li>
                         @endif
 
                         @if (in_array('sales_report', $allowedMenus))
-                            <li><a href="{{ route('sales_report') }}"
+                            <li><a href="{{ route('sales_report.index') }}"
                                     class="{{ request()->is('sales_report*') ? 'active' : '' }}">
                                     <i class="fas fa-cog"></i><span>Sales Report</span></a>
                             </li>
@@ -696,6 +700,11 @@
                         <li><a href="{{ route('packagetype.index') }}"
                                 class="{{ request()->is('packagetype*') ? 'active' : '' }}">
                                 <i class="fas fa-cog"></i><span>Package Type</span></a>
+                        </li>
+                        <li><a href="{{ route('role_access.index') }}"
+                                class="{{ request()->is('role_access*') ? 'active' : '' }}">
+                                <i class="fas fa-cog"></i><span>Access Level Setup
+                                </span></a>
                         </li>
                         <li><a href="{{ route('days.index') }}" class="{{ request()->is('days*') ? 'active' : '' }}">
                                 <i class="fas fa-calendar"></i><span>Days</span></a>
