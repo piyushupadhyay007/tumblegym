@@ -82,10 +82,10 @@ class InvoiceController extends Controller
         $packages = Package::where('user_id', auth()->user()->id)->get();
         $instructors = User::where('role', 'trainer')->where('user_id', auth()->user()->id)->get();
         $users = User::where('role', 'executive')->get();
-        $days = Day::all();
-        $times = Time::all();
+        // $days = Day::all();
+        // $times = Time::all();
         $paymentmodes = PaymentMode::all();
-        return view('invoices.create', compact('members', 'packagestype', 'packages', 'instructors', 'days', 'times', 'users', 'paymentmodes'));
+        return view('invoices.create', compact('members', 'packagestype', 'packages', 'instructors', 'users', 'paymentmodes'));
     }
 
     /**
@@ -98,13 +98,13 @@ class InvoiceController extends Controller
             'client' => 'required|exists:members,id',
             'package_type' => 'nullable|exists:packages_type,id',
             'package' => 'nullable|exists:packages,id',
-            'days' => 'nullable|exists:days,id',
-            'time' => 'nullable|exists:time,id',
+            // 'days' => 'nullable|exists:days,id',
+            // 'time' => 'nullable|exists:time,id',
             'sales_executive' => 'nullable',
             'instructor' => 'nullable',
             'invoice_date' => 'required|date',
             'due_date' => 'required|date|after_or_equal:invoice_date',
-            'registration_fees' => 'nullable|numeric|min:0',
+            // 'registration_fees' => 'nullable|numeric|min:0',
             'discount' => 'nullable|numeric|min:0',
             'rate' => 'required|numeric|min:0',
             'discount_reason' => 'nullable|string|max:255',
@@ -123,13 +123,13 @@ class InvoiceController extends Controller
             'franchise_id' => $franchiseId,
             'package_type_id' => $request->package_type,
             'package_id' => $request->package,
-            'day_id' => $request->days,
-            'time_id' => $request->time,
+            // 'day_id' => $request->days,
+            // 'time_id' => $request->time,
             'staff_id' => $request->sales_executive,
             'instructor_id' => $request->instructor,
             'invoice_date' => $request->invoice_date,
             'due_date' => $request->due_date,
-            'registration_fees' => $request->registration_fees,
+            // 'registration_fees' => $request->registration_fees,
             'discount' => $request->discount,
             'rate' => $request->rate,
             'discount_reason' => $request->discount_reason,
@@ -159,7 +159,7 @@ class InvoiceController extends Controller
      */
     public function show(Invoice $invoice)
     {
-        $invoice->load(['member', 'user', 'instructor', 'day', 'time', 'package', 'package_type']);
+        $invoice->load(['member', 'user', 'instructor', 'package', 'package_type']);
         return view('invoices.show', compact('invoice'));
     }
 
@@ -174,11 +174,11 @@ class InvoiceController extends Controller
 
         $instructors = User::where('role', 'trainer')->get();
         $users = User::where('role', 'executive')->get();
-        $days = Day::all();
-        $times = Time::all();
+        // $days = Day::all();
+        // $times = Time::all();
         $paymentmodes = PaymentMode::all();
         $invoice->load('items');
-        return view('invoices.edit', compact('members', 'packagestype', 'packages', 'instructors', 'days', 'times', 'users', 'invoice', 'paymentmodes'));
+        return view('invoices.edit', compact('members', 'packagestype', 'packages', 'instructors', 'users', 'invoice', 'paymentmodes'));
     }
 
     /**
@@ -191,13 +191,13 @@ class InvoiceController extends Controller
             'package_type_id' => $request->package_type,
             'package_id' => $request->package,
             'member_id' => $request->client,
-            'day_id' => $request->days,
-            'time_id' => $request->time,
+            // 'day_id' => $request->days,
+            // 'time_id' => $request->time,
             'staff_id' => $request->sales_executive,
             'instructor_id' => $request->instructor,
             'invoice_date' => $request->invoice_date,
             'due_date' => $request->due_date,
-            'registration_fees' => $request->registration_fees,
+            // 'registration_fees' => $request->registration_fees,
             'discount' => $request->discount,
             'rate' => $request->rate,
             'discount_reason' => $request->discount_reason,

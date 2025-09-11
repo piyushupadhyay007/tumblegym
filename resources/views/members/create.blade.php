@@ -147,15 +147,48 @@
         .shift-timings-grid .add-shift-btn {
             width: 100%;
         }
+
+        .child-section {
+            border: 1px solid #30363d;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: #161b22;
+        }
+
+        .remove-child-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+        }
     </style>
     <!-- Members Page Header -->
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="page-header">
         <h4>@yield('title')</h4>
         <a href="{{ route('members.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> Add Member
         </a>
     </div>
-
     <div class="container-fluid">
         <!-- Back Button and Page Title -->
         <div class="page-header-links mb-4">
@@ -168,9 +201,9 @@
                 <button class="btn btn-dark active"><i class="fas fa-user"></i> Add Member Details</button>
             </div>
         </div>
-
         <div class="members-table-card">
-            <form action="{{ route('members.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6" novalidate>
+            <form action="{{ route('members.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6"
+                novalidate>
                 @csrf
                 <!-- Basic Information -->
                 <div class="bg-gray-800 rounded-lg p-6">
@@ -190,46 +223,31 @@
                                 <input type="file" name="profile_image" accept="image/*" class="d-none">
                             </div>
                         </div>
-
-
-
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="name">Full Name *</label>
-                                <input type="text"
-                                    class="form-control" id="name"
-                                    placeholder="Enter Full Name" name="name" value="{{ old('name') }}" required>
+                                <input type="text" class="form-control" id="name" placeholder="Enter Full Name"
+                                    name="name" value="{{ old('name') }}" required>
                                 @error('name')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group">
                                 <label for="email">Email Address *</label>
-                                <input type="email" name="email"
-                                    class="form-control" id="email"
+                                <input type="email" name="email" class="form-control" id="email"
                                     placeholder="Enter Email" value="{{ old('email') }}" required>
                                 @error('email')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group">
                                 <label for="phone">Phone Number</label>
                                 <input type="tel" name="phone" class="form-control" id="phone"
-                                    placeholder="Enter Phone No." value="{{ old('phone') }}" required
-                                   >
+                                    placeholder="Enter Phone No." value="{{ old('phone') }}" required>
                                 @error('phone')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group">
                                 <label for="dob">Date of Birth</label>
                                 <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" required
@@ -238,13 +256,9 @@
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group">
                                 <label for="gender">Gender</label>
-                                <select class="form-select" id="gender" name="gender" required
-                                    >
+                                <select class="form-select" id="gender" name="gender" required>
                                     <option value="">Select Gender</option>
                                     <option value="male" {{ old('gender') == 'male' ? 'selected' : '' }}>Male</option>
                                     <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Female
@@ -255,49 +269,36 @@
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group">
                                 <label for="emergency_contact_name">Emergency Contact Name </label>
                                 <input type="text" class="form-control" id="lastName" required
                                     placeholder="Enter Emergency Contact Name" name="emergency_contact_phone"
-                                    value="{{ old('emergency_contact_phone') }}"
-                                    >
+                                    value="{{ old('emergency_contact_phone') }}">
                                 @error('emergency_contact_phone')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
                             <div class="form-group">
                                 <label for="emergency_contact_phone">Emergency Contact Number</label>
                                 <input type="tel" name="emergency_contact_phone" class="form-control" id="phone"
                                     required placeholder="Enter Emergency Phone No."
-                                    value="{{ old('emergency_contact_phone') }}"
-                                    >
+                                    value="{{ old('emergency_contact_phone') }}">
                                 @error('emergency_contact_phone')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-
                             <div class="form-group form-group-full-width">
                                 <label for="address">Address</label>
-                                <textarea name="address" rows="3" class="form-control" id="address" placeholder="Enter Address" required
-                                   >{{ old('address') }}</textarea>
+                                <textarea name="address" rows="3" class="form-control" id="address" placeholder="Enter Address" required>{{ old('address') }}</textarea>
                                 @error('address')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
                             <h3 class="text-lg font-semibold mb-4 text-green-400">Membership Information</h3>
                             <br>
                             <div class="form-group">
                                 <label for="membership_type">Membership Type *</label>
-                                <select class="form-select" id="membership_type" name="membership_type" required
-                                    >
+                                <select class="form-select" id="membership_type" name="membership_type" required>
                                     <option value="">Select Membership Type</option>
                                     <option value="Trial" {{ old('membership_type') == 'Trial' ? 'selected' : '' }}>Trial
                                     </option>
@@ -312,11 +313,9 @@
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
                             <div class="form-group">
                                 <label for="status">Status *</label>
-                                <select class="form-select" id="status" name="status" required
-                                   >
+                                <select class="form-select" id="status" name="status" required>
                                     <option value="">Select Status</option>
                                     <option value="ACTIVE" {{ old('status') == 'ACTIVE' ? 'selected' : '' }}>Active
                                     </option>
@@ -331,30 +330,24 @@
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
                             <div class="form-group">
                                 <label for="membership_start_date">Membership Start Date *</label>
                                 <input type="date" name="membership_start_date"
                                     value="{{ old('membership_start_date', date('Y-m-d')) }}" required
-                                    class="form-control" id="membership_start_date"
-                                    >
+                                    class="form-control" id="membership_start_date">
                                 @error('membership_start_date')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
                             <div class="form-group">
                                 <label for="membership_end_date">Membership End Date *</label>
                                 <input type="date" name="membership_end_date" id="membership_end_date" required
-                                    value="{{ old('membership_end_date') }}" required class="form-control"
-                                    >
+                                    value="{{ old('membership_end_date') }}" required class="form-control">
                                 @error('membership_end_date')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
-                            <div class="form-group">
+                            {{-- <div class="form-group">
                                 <label for="membership_fee">Registration Fee</label>
                                 <span>₹</span>
                                 <input type="number" name="membership_fee" value="{{ old('membership_fee', '0') }}"
@@ -363,13 +356,11 @@
                                 @error('membership_fee')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
-                            </div>
-
+                            </div> --}}
                             <div class="form-group form-group-full-width">
                                 <label for="notes">Notes</label>
                                 <textarea name="notes" rows="3" class="form-control" id="notes" placeholder="Additional Notes" required
-                                    placeholder="Any additional notes about the member..."
-                                    >{{ old('notes') }}</textarea>
+                                    placeholder="Any additional notes about the member...">{{ old('notes') }}</textarea>
                                 @error('notes')
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
@@ -381,11 +372,16 @@
                                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
-
-
                         </div>
                     </div>
-
+                    <!-- Child Members Section -->
+                    <div class="form-card mt-4">
+                        <h3>Child Members</h3>
+                        <div id="child-members-container">
+                        </div>
+                        <button type="button" class="btn btn-success" id="add-child-btn"><i class="fas fa-plus"></i>
+                            Add Child</button>
+                    </div>
                     <!-- Form Action Buttons -->
                     <div class="d-flex justify-content-end mt-4">
                         <button type="submit" class="btn btn-primary">Add Member</button>
@@ -395,6 +391,71 @@
                     </div>
             </form>
         </div>
+        <script>
+            let childIndex = 0;
+
+            function createChildSection(index) {
+                const container = document.createElement('div');
+                container.classList.add('child-section');
+                container.setAttribute('data-index', index);
+                container.innerHTML = `
+            <button type="button" class="remove-child-btn" onclick="removeChild(this)">Remove</button>
+            <h5>Child ${index + 1}</h5>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" name="children[${index}][first_name]" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" name="children[${index}][last_name]" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" name="children[${index}][age]" class="form-control" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth *</label>
+                    <input type="date" name="children[${index}][date_of_birth]" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select name="children[${index}][gender]" class="form-select" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select name="children[${index}][status]" class="form-select" required>
+                        <option value="">Select Status</option>
+                        <option value="ACTIVE">Active</option>
+                        <option value="INACTIVE">Inactive</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="EXPIRED">Expired</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Profile Image</label>
+                   <input type="file" name="children[${index}][profile_image]" class="form-control" accept="image/*">
+                </div>
+            </div>
+        `;
+                return container;
+            }
+
+            function removeChild(button) {
+                button.parentElement.remove();
+            }
+            document.getElementById("add-child-btn").addEventListener("click", function() {
+                const container = document.getElementById("child-members-container");
+                container.appendChild(createChildSection(childIndex));
+                childIndex++;
+            });
+        </script>
         <script>
             $('.edit-icon').click(function() {
                 $('[name="profile_image"]').trigger('click');
@@ -420,7 +481,6 @@
                 function showError(input, message) {
                     input.classList.add("is-invalid");
                     input.classList.remove("is-valid");
-
                     let errorEl = input.nextElementSibling;
                     if (!errorEl || !errorEl.classList.contains("invalid-feedback")) {
                         errorEl = document.createElement("div");
@@ -442,20 +502,16 @@
                 function validateInput(input) {
                     let value = input.value.trim();
                     let id = input.id;
-
-                  
                     if (input.hasAttribute("required") && value === "") {
                         let label = input.previousElementSibling?.innerText || "This field";
                         showError(input, `${label} is required.`);
                         return false;
                     }
-
                     // Full Name
                     if (id === "name" && value.length < 3) {
                         showError(input, "Full name must be at least 3 characters.");
                         return false;
                     }
-
                     // Email
                     if (id === "email") {
                         let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -464,7 +520,6 @@
                             return false;
                         }
                     }
-
                     // Phone
                     if (id === "phone" && value !== "") {
                         let regex = /^[0-9]{10}$/;
@@ -473,25 +528,21 @@
                             return false;
                         }
                     }
-
                     // Gender
                     if (id === "gender" && value === "") {
                         showError(input, "Please select gender.");
                         return false;
                     }
-
                     // Membership Type
                     if (id === "membership_type" && value === "") {
                         showError(input, "Please select membership type.");
                         return false;
                     }
-
                     // Status
                     if (id === "status" && value === "") {
                         showError(input, "Please select status.");
                         return false;
                     }
-
                     // Membership Dates
                     if (id === "membership_start_date" || id === "membership_end_date") {
                         let start = document.getElementById("membership_start_date").value;
@@ -502,13 +553,11 @@
                             return false;
                         }
                     }
-
                     // Fee
-                    if (id === "membership_fee" && (isNaN(value) || value < 0)) {
-                        showError(input, "Fee must be a positive number.");
-                        return false;
-                    }
-
+                    // if (id === "membership_fee" && (isNaN(value) || value < 0)) {
+                    //     showError(input, "Fee must be a positive number.");
+                    //     return false;
+                    // }
                     // File Validation
                     if (input.type === "file" && input.files.length > 0) {
                         let allowed = ["image/jpeg", "image/png", "application/pdf"];
@@ -517,24 +566,20 @@
                             return false;
                         }
                     }
-
                     showSuccess(input);
                     return true;
                 }
-
                 // Real-time validation
                 inputs.forEach((input) => {
                     input.addEventListener("input", () => validateInput(input));
                     input.addEventListener("change", () => validateInput(input));
                 });
-
                 // Submit validation
                 form.addEventListener("submit", function(e) {
                     let valid = true;
                     inputs.forEach((input) => {
                         if (!validateInput(input)) valid = false;
                     });
-
                     if (!valid) {
                         e.preventDefault();
                         alert("Please complete all required fields before submitting.");
@@ -542,5 +587,4 @@
                 });
             });
         </script>
-
     @endsection

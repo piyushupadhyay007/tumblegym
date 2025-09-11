@@ -40,7 +40,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');
             $table->date('invoice_date');
             $table->date('due_date')->nullable();
-            $table->decimal('registration_fees', 10, 2)->default(0);
+            // $table->decimal('registration_fees', 10, 2)->default(0);
             $table->decimal('discount', 10, 2)->default(0);
             $table->decimal('rate', 10, 2)->default(0);
             $table->string('discount_reason')->nullable();

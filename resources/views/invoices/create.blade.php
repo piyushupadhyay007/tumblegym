@@ -246,7 +246,7 @@
                             @enderror
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    {{-- <div class="col-md-3">
                         <div class="form-group">
                             <label for="fullName">Registration Fees *</label>
                             <input type="number" class="form-control" id="registration_fees"
@@ -257,7 +257,7 @@
                                 <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                             @enderror
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="row mb-4">
                     <div class="col-md-3">
@@ -296,7 +296,7 @@
                     </div>
                 </div>
                 <div class="row mb-4">
-                    <div class="col-md-3">
+                    {{-- <div class="col-md-3">
                         <div class="form-group">
                             <label for="package_type" class="form-label">Select Days</label>
                             <select name="days" id="days"
@@ -311,8 +311,8 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                    </div>
-                    <div class="col-md-3">
+                    </div> --}}
+                    {{-- <div class="col-md-3">
                         <div class="form-group">
                             <label for="package_type" class="form-label">Select Time</label>
                             <select name="time" id="time"
@@ -327,7 +327,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="col-md-3">
                         <div class="form-group">
                             <label for="instructor" class="form-label">Select Instructor</label>
@@ -493,19 +493,19 @@
             });
 
 
-            $('#registration_fees').on('keyup change', function() {
-                var fees = Number($('#fees').val());
-                var registration_fees = Number($(this).val());
-                $('#rate').val(fees + registration_fees);
-                $('#final_balance').val(fees + registration_fees);
-                $('.total').find('span').text($('#rate').val());
-            });
+            // $('#registration_fees').on('keyup change', function() {
+            //     var fees = Number($('#fees').val());
+            //     var registration_fees = Number($(this).val());
+            //     $('#rate').val(fees + registration_fees);
+            //     $('#final_balance').val(fees + registration_fees);
+            //     $('.total').find('span').text($('#rate').val());
+            // });
             $('#discount').on('keyup change', function() {
                 var fees = Number($('#fees').val());
-                var registration_fees = Number($('#registration_fees').val());
+                // var registration_fees = Number($('#registration_fees').val());
                 var discount = Number($(this).val());
-                $('#rate').val((fees + registration_fees) - discount);
-                $('#final_balance').val((fees + registration_fees) - discount);
+                $('#rate').val((fees) - discount);
+                $('#final_balance').val((fees) - discount);
                 $('.total').find('span').text($('#rate').val());
             });
             $('#paid_amount').on('keyup change', function() {
@@ -513,25 +513,25 @@
             });
         });
 
-        $(document).ready(function() {
-            $('#client').on('change', function() {
-                let memberId = $(this).val();
+        // $(document).ready(function() {
+        //     $('#client').on('change', function() {
+        //         let memberId = $(this).val();
 
-                if (memberId) {
-                    $.ajax({
-                        url: '/members/' + memberId + '/registration-fee',
-                        type: 'GET',
-                        success: function(response) {
-                            $('#registration_fees').val(response.registration_fee);
-                        },
-                        error: function() {
-                            alert('Unable to fetch registration fee. Please try again.');
-                        }
-                    });
-                } else {
-                    $('#registration_fees').val('');
-                }
-            });
-        });
+        //         if (memberId) {
+        //             $.ajax({
+        //                 url: '/members/' + memberId + '/registration-fee',
+        //                 type: 'GET',
+        //                 success: function(response) {
+        //                     $('#registration_fees').val(response.registration_fee);
+        //                 },
+        //                 error: function() {
+        //                     alert('Unable to fetch registration fee. Please try again.');
+        //                 }
+        //             });
+        //         } else {
+        //             $('#registration_fees').val('');
+        //         }
+        //     });
+        // });
     </script>
 @endsection

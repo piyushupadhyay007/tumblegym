@@ -193,7 +193,7 @@
 
                     <div class="col-12">
                         <div class="form-group">
-                            <label for="notes">"Any additional notes ..."</label>
+                            <label for="notes">Remarks</label>
                             <textarea name="notes" id="notes" rows="3" placeholder="Any additional notes ..."
                                 class="form-control @error('notes') border-red-500 @enderror">{{ old('notes') }}</textarea>
                             @error('notes')

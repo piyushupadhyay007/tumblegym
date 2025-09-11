@@ -24,10 +24,10 @@ class Member extends Model
         'membership_end_date',
         'membership_fee',
         'status',
-        'last_activity',
         'notes',
         'profile_image',
-        'user_id',
+        'document',
+        'user_id'
     ];
 
     protected $casts = [

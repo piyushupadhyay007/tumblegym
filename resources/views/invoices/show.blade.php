@@ -389,8 +389,8 @@
                     let formData = new FormData();
                     formData.append("file", pdfBlob, "invoice.pdf");
 
-                    // const saveInvoiceUrl = "{{ url('/api/save-invoice') }}";
-                    const saveInvoiceUrl = "https://tumblegym-crm.com/api/save-invoice";
+                    const saveInvoiceUrl = "{{ url('/api/save-invoice') }}";
+                    // const saveInvoiceUrl = "https://tumblegym-crm.com/api/save-invoice";
 
                     let invoiceNumber = "{{ $invoice->invoice_number }}";
                     let invoiceRate = {{ $invoice->rate }};
