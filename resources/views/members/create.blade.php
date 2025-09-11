@@ -399,7 +399,7 @@
                 container.classList.add('child-section');
                 container.setAttribute('data-index', index);
                 container.innerHTML = `
-            <button type="button" class="remove-child-btn" onclick="removeChild(this)">Remove</button>
+            <button type="button" class="remove-child-btn">Remove</button>
             <h5>Child ${index + 1}</h5>
             <div class="form-grid">
                 <div class="form-group">
@@ -427,7 +427,6 @@
                         <option value="other">Other</option>
                     </select>
                 </div>
-                
                 <div class="form-group">
                     <label>Status *</label>
                     <select name="children[${index}][status]" class="form-select" required>
@@ -440,22 +439,36 @@
                 </div>
                 <div class="form-group">
                     <label>Profile Image</label>
-                   <input type="file" name="children[${index}][profile_image]" class="form-control" accept="image/*">
+                    <input type="file" name="children[${index}][profile_image]" class="form-control" accept="image/*">
                 </div>
             </div>
         `;
+
+                // Add event listener here instead of inline onclick
+                container.querySelector('.remove-child-btn').addEventListener('click', function() {
+                    removeChild(this);
+                });
+
                 return container;
             }
 
             function removeChild(button) {
-                button.parentElement.remove();
+                const childSection = button.closest('.child-section');
+                if (childSection) {
+                    childSection.remove();
+                    console.log("Child section removed");
+                } else {
+                    console.error("Child section not found!");
+                }
             }
+
             document.getElementById("add-child-btn").addEventListener("click", function() {
                 const container = document.getElementById("child-members-container");
                 container.appendChild(createChildSection(childIndex));
                 childIndex++;
             });
         </script>
+
         <script>
             $('.edit-icon').click(function() {
                 $('[name="profile_image"]').trigger('click');

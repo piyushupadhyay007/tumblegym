@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChildMember;
 use App\Notifications\BirthdayNotification;
 use Illuminate\Http\Request;
 use App\Models\User;
@@ -9,35 +10,28 @@ use App\Models\User;
 class BirthdayController extends Controller
 {
 
-  public function index()
+    public function index()
     {
         $todayMonth = now()->format('m');
         $todayDay = now()->format('d');
 
         $loggedInUser = auth()->user();
 
-        // Admin login
         if ($loggedInUser->role === 'admin') {
-           
-            $staffBirthdays = User::where('user_id', $loggedInUser->id)
+            $userBirthdays = User::where('role', 'franchise')
                 ->whereRaw("MONTH(date_of_birth) = ?", [$todayMonth])
                 ->whereRaw("DAY(date_of_birth) = ?", [$todayDay])
                 ->get();
 
-        // Franchise login
-        } elseif ($loggedInUser->role === 'franchise') {
-            
-            $staffBirthdays = User::where('franchise_id', $loggedInUser->id)
-                ->whereRaw("MONTH(date_of_birth) = ?", [$todayMonth])
+            $childBirthdays = ChildMember::whereRaw("MONTH(date_of_birth) = ?", [$todayMonth])
                 ->whereRaw("DAY(date_of_birth) = ?", [$todayDay])
                 ->get();
-
-
         } else {
-            $staffBirthdays = collect();
+            $userBirthdays = collect();
+            $childBirthdays = collect();
         }
 
-        return view('birthdays.index', compact('staffBirthdays'));
+        return view('birthdays.index', compact('userBirthdays', 'childBirthdays'));
     }
 
 

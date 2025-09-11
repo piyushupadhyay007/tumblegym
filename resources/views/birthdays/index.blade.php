@@ -1,29 +1,99 @@
 @extends('layouts.app')
-@section('title', 'Franchise & Staff Birthdays')
+@section('title', 'Franchise & Child Birthdays')
 @section('content')
     <style>
+        /* Table Background */
         .table-bg {
-            --bs-table-bg: #161b22;
-            
+            --bs-table-bg: #1e2228;
+            --bs-table-striped-bg: #2a2e37;
+            --bs-table-hover-bg: #2a2e37;
+            color: #ffffff;
+            border-color: #333;
+        }
+
+        /* Page Header */
+        .page-header h4 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Tabs Styling */
+        .nav-tabs .nav-link {
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #fff;
+            background-color: #007bff;
+            border-color: #007bff #007bff #fff;
+        }
+
+        /* Card Styling */
+        .members-table-card {
+            background-color: #1f232b;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .table-header h5 {
+            margin: 0;
+            color: #fff;
+        }
+
+        /* Table Styling */
+        table.members-table th {
+            background-color: #2c2f38;
+            color: #ddd;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 2px solid #444;
+        }
+
+        table.members-table td {
+            vertical-align: middle;
+            text-transform: uppercase; /* All data in uppercase */
+        }
+
+        table.members-table tbody tr:hover {
+            background-color: #2a2e37;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Empty State */
+        .text-center {
+            color: #aaa;
+            font-style: italic;
         }
     </style>
+
     <!-- Page Header -->
     <div class="page-header">
         <h4>@yield('title')</h4>
     </div>
 
-    <!-- Tabs for Franchise and Staff -->
+    <!-- Tabs for Franchise and Child -->
     <ul class="nav nav-tabs" id="birthdayTabs" role="tablist">
         <li class="nav-item">
             <a class="nav-link active" id="franchise-tab" data-bs-toggle="tab" href="#franchise" role="tab"
                 aria-controls="franchise" aria-selected="true">
-                <i class="fas fa-store"></i> Franchises
+                <i class="fas fa-store"></i> Franchise
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" id="staff-tab" data-bs-toggle="tab" href="#staff" role="tab" aria-controls="staff"
-                aria-selected="false">
-                <i class="fas fa-users"></i> Staff
+            <a class="nav-link" id="child-tab" data-bs-toggle="tab" href="#child" role="tab"
+                aria-controls="child" aria-selected="false">
+                <i class="fas fa-child"></i> Child Members
             </a>
         </li>
     </ul>
@@ -34,114 +104,92 @@
             <div class="members-table-card">
                 <div class="table-header">
                     <h5>Franchise Birthdays</h5>
-                    <div class="table-actions">
-                        <form method="GET" action="{{ route('birthday.index') }}"
-                            class="d-flex flex-wrap gap-4 items-end">
-                            <div class="search-box">
-                                <input type="text" placeholder="Search franchise members...">
-                                <i class="fas fa-search search-icon"></i>
-                            </div>
-                        </form>
-                    </div>
                 </div>
 
                 <div class="table-responsive">
-                    <table id="franchiseTable" class="members-table table table-bordered table-bg">
+                    <table id="franchiseTable" class="members-table table table-bordered table-bg table-striped table-hover">
                         <thead>
                             <tr>
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Address</th>
                                 <th>Birthday</th>
-                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- Franchise Birthdays --}}
-                            @foreach ($staffBirthdays as $birthday)
+                            @forelse ($userBirthdays as $user)
                                 <tr>
-                                    <td>{{ $birthday->name }}</td>
-                                    <td>{{ $birthday->email }}</td>
-                                    <td>{{ $birthday->address }}</td>
-                                    <td>{{ $birthday->date_of_birth }}</td>
-                                    <td> <i class="fas fa-eye"></i>
-                                        {{-- <a href="{{ route('birthday.show', $birthday->id) }}" title="View"  @disabled(true)>
-                                           
-                                        </a> --}}
-                                    </td>
+                                    <td>{{ strtoupper($user->name) }}</td>
+                                    <td>{{ strtoupper($user->email) }}</td>
+                                    <td>{{ strtoupper($user->address) }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($user->date_of_birth)->format('d-m-Y') }}</td>
                                 </tr>
-                            @endforeach
-
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center">No franchise birthdays today.</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- Staff Birthdays Tab -->
-        <div class="tab-pane fade" id="staff" role="tabpanel" aria-labelledby="staff-tab">
+        <!-- Child Birthdays Tab -->
+        <div class="tab-pane fade" id="child" role="tabpanel" aria-labelledby="child-tab">
             <div class="members-table-card">
                 <div class="table-header">
-                    <h5>Staff Birthdays</h5>
-                    <div class="table-actions">
-                        <form method="GET" action="{{ route('birthday.index') }}"
-                            class="d-flex flex-wrap gap-4 items-end">
-                            <div class="search-box">
-                                <input type="text" placeholder="Search staff...">
-                                <i class="fas fa-search search-icon"></i>
-                            </div>
-                        </form>
-                    </div>
+                    <h5>Child Member Birthdays</h5>
                 </div>
 
                 <div class="table-responsive">
-                    <table id="staffTable" class="members-table table table-bordered table-bg">
+                    <table id="childTable" class="members-table table table-bordered table-bg table-striped table-hover">
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Designation</th>
-                                <th>Birthday</th>
-                                <th>Action</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Age</th>
+                                <th>Date of Birth</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- Staff Birthdays --}}
-                            @foreach ($staffBirthdays as $birthday)
+                            @forelse ($childBirthdays as $child)
                                 <tr>
-                                    <td>{{ $birthday->name }}</td>
-                                    <td>{{ $birthday->email }}</td>
-                                    <td>{{ $birthday->address }}</td>
-                                    <td>{{ $birthday->date_of_birth }}</td>
-                                    <td> <i class="fas fa-eye"></i>
-                                        {{-- <a href="{{ route('birthday.show', $birthday->id) }}" title="View" @disabled(true)>
-                                           
-                                        </a> --}}
-                                    </td>
+                                    <td>{{ strtoupper($child->first_name) }}</td>
+                                    <td>{{ strtoupper($child->last_name) }}</td>
+                                    <td>{{ strtoupper($child->age) }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($child->date_of_birth)->format('d-m-Y') }}</td>
                                 </tr>
-                            @endforeach
-
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center">No child birthdays today.</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
 
 @push('scripts')
     <script>
         $(document).ready(function() {
-            // Initialize DataTables
             $('#franchiseTable').DataTable({
                 responsive: true,
-                pageLength: 10
+                pageLength: 10,
+                language: {
+                    emptyTable: "No franchise birthdays available"
+                }
             });
 
-            $('#staffTable').DataTable({
+            $('#childTable').DataTable({
                 responsive: true,
-                pageLength: 10
+                pageLength: 10,
+                language: {
+                    emptyTable: "No child birthdays available"
+                }
             });
         });
     </script>

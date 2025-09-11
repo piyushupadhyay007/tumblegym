@@ -653,7 +653,7 @@
                         </li>
                     @endif
 
-                    @if (in_array('birthday', $allowedMenus))
+                    @if (in_array('birthdays', $allowedMenus))
                         <li><a href="{{ route('birthday.index') }}"
                                 class="{{ request()->is('birthday*') ? 'active' : '' }}">
                                 <i class="fas fa-cake"></i><span>Birthdays</span></a>
